@@ -5,13 +5,15 @@ export type GeneratedPuzzle = {
   solution: string[][];
 };
 /**
- * Generates a random hashi puzzle.
+ * Generates a random hashi puzzle that has exactly one solution. Puzzles with 3 or more islands
+ * have at least one island in the first and last row and in the first and last column.
  * @param rows Number of rows.
  * @param columns Number of columns.
  * @param numberOfIslands Number of islands in the puzzle.
  * @param doubleBridges Percentage of double bridges in the generated puzzle.
  * The value must be between 0 and 1.
  * @returns Returns the puzzle as a two-dimensional array.
+ * @throws If the puzzle is not possible, for example if there are too many islands for its size.
  */
 export declare const generate: (
   rows: number,

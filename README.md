@@ -29,7 +29,11 @@ The library exports a function called `generate` that takes four parameters:
 * `rows`: The number of rows in the puzzle.
 * `columns`: The number of columns in the puzzle.
 * `numberOfIslands`: The number of islands in the puzzle.
-* `doubleBridges`: (Optional) The percentage of double bridges in the generated puzzle. The value must be between 0 and 1. If not specified, a default value of 0.2 will be used.
+* `doubleBridges`: (Optional) The percentage of double bridges in the generated puzzle. The value must be between 0 and 1. If not specified, a default value of 0.25 will be used.
+
+Every generated puzzle has exactly one solution. Puzzles with 3 or more islands (on a board of at least 3x3) have at least one island in the first row, the last row, the first column and the last column.
+
+An error is thrown if such a puzzle is not possible, for example if there are too many islands for the size of the puzzle.
 
 The `generate` function returns an object with two properties:
 
