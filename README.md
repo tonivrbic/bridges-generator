@@ -119,3 +119,9 @@ Without code, the solution looks like this:
 |   3==2 2-1
 1
 ```
+
+# Releasing
+
+1. Run `npm version <new version> --no-git-tag-version` and `npm run build`, and merge the changes to master.
+2. Publish a GitHub release on master with the tag `v<new version>`. The workflow tests the package and stages it on npm.
+3. Approve the version on npm with 2FA, in the "Staged Packages" tab or with `npm stage approve <stage-id>`.
